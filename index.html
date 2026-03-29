@@ -371,8 +371,6 @@
       ・学習モード：答えたあと、答えと解説をすぐ見られます。<br>
       ・テストモード：先に全部解いてから「答え合わせをする」を押してください。<br>
       ・採点後は、素点・100点換算・合格 / 不合格が大きく表示されます。<br>
-      ・このアプリはブラウザだけで動きます。保存するときはこのHTMLファイルをそのまま残してください。<br>
-      ・解説は小学生でもわかる言い方にしてあります。
     </div>
   </div>
 
@@ -627,6 +625,7 @@
         resultText = isCorrect ? '正解' : 'まちがい';
       }
 
+      
       const choicesHtml = q.choices.map((choice, idx) => {
         const no = idx + 1;
         const checked = userAns.includes(no);
@@ -647,7 +646,7 @@
 
       const answerBox = showResult ? `<div class="answer-box"><strong>答え：</strong>${answerText(q)} ${userAns.length ? `<span class="${resultClass}">（${resultText}）</span>` : ''}</div>` : '';
       const explainVisible = (state.mode === 'study' && userAns.length > 0) || (state.graded && state.showAllExplain);
-      const explainBox = explainVisible ? `<div class="explain-box"><strong>小学生向け解説：</strong>${q.explain}</div>` : '';
+      const explainBox = explainVisible ? `<div class="explain-box"><strong>解説：</strong>${q.explain}</div>` : '';
 
       return `
         <section class="card question-card">
